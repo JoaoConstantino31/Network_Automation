@@ -1,0 +1,176 @@
+interface,neighbour_hostname,neighbour_interface
+{
+    "lldpNeighbors": {
+        "Ethernet1": {
+            "lldpNeighborInfo": [
+                {
+                    "chassisIdType": "macAddress",
+                    "chassisId": "001c.7325.df8e",
+                    "systemName": "r2",
+                    "systemDescription": "Arista Networks EOS version 4.33.2F-40713977.4332F (engineering build) running on an Arista cEOSLab",
+                    "systemCapabilities": {
+                        "bridge": true,
+                        "router": false
+                    },
+                    "lastContactTime": 1746013622.8602185,
+                    "neighborDiscoveryTime": 1746003443.8079042,
+                    "lastChangeTime": 1746003452.2502983,
+                    "ttl": 120,
+                    "managementAddresses": [
+                        {
+                            "addressType": "ipv4",
+                            "address": "172.20.20.9",
+                            "interfaceNumType": "ifIndex",
+                            "interfaceNum": 999000,
+                            "oidString": ""
+                        }
+                    ],
+                    "neighborInterfaceInfo": {
+                        "interfaceIdType": "interfaceName",
+                        "interfaceId": "\"Ethernet1\"",
+                        "interfaceId_v2": "Ethernet1",
+                        "linkAggregation8023Status": "capableAndDisabled",
+                        "linkAggregation8023InterfaceId": 0,
+                        "maxFrameSize": 9236,
+                        "portVlanId": 1,
+                        "vlanNames": {},
+                        "medInfo": {
+                            "networkPolicies": [],
+                            "serialNumberTlvInfo": "05993A0F54865BB0A5CA49124C44477A"
+                        },
+                        "unknownOrgDefinedTlvs": [],
+                        "ztpBootVlan": 0,
+                        "portAndProtocolVlanSupported": {},
+                        "portAndProtocolVlanEnabled": {},
+                        "protocolIdentityInfo": [],
+                        "autoNegAdvertisedCapabilities": [],
+                        "unknownTlvs": []
+                    }
+                }
+            ]
+        },
+        "Ethernet2": {
+            "lldpNeighborInfo": []
+        },
+        "Ethernet3": {
+            "lldpNeighborInfo": [
+                {
+                    "chassisIdType": "macAddress",
+                    "chassisId": "1af5.06ff.0000",
+                    "systemName": "r3",
+                    "systemDescription": "SRLinux-v25.3.1-149-g5f74f68b94 r3 6.8.0-58-generic #60-Ubuntu SMP PREEMPT_DYNAMIC Fri Mar 14 18:29:48 UTC 2025",
+                    "systemCapabilities": {
+                        "router": true
+                    },
+                    "lastContactTime": 1746013635.2133589,
+                    "neighborDiscoveryTime": 1746003444.9933712,
+                    "lastChangeTime": 1746003444.9933712,
+                    "ttl": 120,
+                    "managementAddresses": [],
+                    "neighborInterfaceInfo": {
+                        "interfaceIdType": "interfaceName",
+                        "interfaceId": "\"ethernet-1/1\"",
+                        "interfaceId_v2": "ethernet-1/1",
+                        "vlanNames": {},
+                        "unknownOrgDefinedTlvs": [],
+                        "ztpBootVlan": 0,
+                        "portAndProtocolVlanSupported": {},
+                        "portAndProtocolVlanEnabled": {},
+                        "protocolIdentityInfo": [],
+                        "autoNegAdvertisedCapabilities": [],
+                        "unknownTlvs": []
+                    }
+                }
+            ]
+        },
+        "Ethernet4": {
+            "lldpNeighborInfo": [
+                {
+                    "chassisIdType": "macAddress",
+                    "chassisId": "0c00.3b25.c300",
+                    "systemName": "r4",
+                    "systemDescription": "MikroTik RouterOS 7.18.2 (stable) 2025-03-11 11:59:04 CHR",
+                    "systemCapabilities": {
+                        "bridge": false,
+                        "router": true
+                    },
+                    "lastContactTime": 1746013623.4968896,
+                    "neighborDiscoveryTime": 1746003446.6097662,
+                    "lastChangeTime": 1746003446.6097662,
+                    "ttl": 121,
+                    "managementAddresses": [
+                        {
+                            "addressType": "ipv6",
+                            "address": "fe80::e00:95ff:feee:d03",
+                            "interfaceNumType": "ifIndex",
+                            "interfaceNum": 5,
+                            "oidString": ""
+                        }
+                    ],
+                    "neighborInterfaceInfo": {
+                        "interfaceIdType": "interfaceName",
+                        "interfaceId": "\"ether4\"",
+                        "interfaceId_v2": "ether4",
+                        "interfaceDescription": "ether4",
+                        "vlanNames": {},
+                        "unknownOrgDefinedTlvs": [],
+                        "ztpBootVlan": 0,
+                        "portAndProtocolVlanSupported": {},
+                        "portAndProtocolVlanEnabled": {},
+                        "protocolIdentityInfo": [],
+                        "autoNegAdvertisedCapabilities": [],
+                        "unknownTlvs": []
+                    }
+                }
+            ]
+        },
+        "Management0": {
+            "lldpNeighborInfo": [
+                {
+                    "chassisIdType": "macAddress",
+                    "chassisId": "001c.7325.df8e",
+                    "systemName": "r2",
+                    "systemDescription": "Arista Networks EOS version 4.33.2F-40713977.4332F (engineering build) running on an Arista cEOSLab",
+                    "systemCapabilities": {
+                        "bridge": true,
+                        "router": false
+                    },
+                    "lastContactTime": 1746013622.8599753,
+                    "neighborDiscoveryTime": 1746003435.2148008,
+                    "lastChangeTime": 1746003452.2500944,
+                    "ttl": 120,
+                    "managementAddresses": [
+                        {
+                            "addressType": "ipv4",
+                            "address": "172.20.20.9",
+                            "interfaceNumType": "ifIndex",
+                            "interfaceNum": 999000,
+                            "oidString": ""
+                        }
+                    ],
+                    "neighborInterfaceInfo": {
+                        "interfaceIdType": "interfaceName",
+                        "interfaceId": "\"Management0\"",
+                        "interfaceId_v2": "Management0",
+                        "linkAggregation8023Status": "notCapable",
+                        "linkAggregation8023InterfaceId": 0,
+                        "maxFrameSize": 9232,
+                        "portVlanId": 0,
+                        "vlanNames": {},
+                        "medInfo": {
+                            "networkPolicies": [],
+                            "serialNumberTlvInfo": "05993A0F54865BB0A5CA49124C44477A"
+                        },
+                        "unknownOrgDefinedTlvs": [],
+                        "ztpBootVlan": 0,
+                        "portAndProtocolVlanSupported": {},
+                        "portAndProtocolVlanEnabled": {},
+                        "protocolIdentityInfo": [],
+                        "autoNegAdvertisedCapabilities": [],
+                        "unknownTlvs": []
+                    }
+                }
+            ]
+        }
+    }
+}

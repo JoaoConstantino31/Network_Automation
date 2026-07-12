@@ -1,0 +1,9 @@
+interface,neighbour_hostname,neighbour_interface
+  +--------------+-------------------+----------------------+---------------------+------------------------+----------------------+---------------+
+  |     Name     |     Neighbor      | Neighbor System Name | Neighbor Chassis ID | Neighbor First Message | Neighbor Last Update | Neighbor Port |
+  +==============+===================+======================+=====================+========================+======================+===============+
+  | ethernet-1/1 | 00:1C:73:F5:B4:37 | r1                   | 00:1C:73:F5:B4:37   | 2 hours ago            | 26 seconds ago       | Ethernet3     |
+  | ethernet-1/2 | 00:1C:73:25:DF:8E | r2                   | 00:1C:73:25:DF:8E   | 2 hours ago            | 26 seconds ago       | Ethernet3     |
+  | mgmt0        | 00:1C:73:25:DF:8E | r2                   | 00:1C:73:25:DF:8E   | 2 hours ago            | 26 seconds ago       | Management0   |
+  | mgmt0        | 00:1C:73:F5:B4:37 | r1                   | 00:1C:73:F5:B4:37   | 2 hours ago            | 26 seconds ago       | Management0   |
+  +--------------+-------------------+----------------------+---------------------+------------------------+----------------------+---------------+

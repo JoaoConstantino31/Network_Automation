@@ -1,0 +1,17 @@
+{% for iface, addr in interfaces.items() %}
+/ip/address/add interface={{ iface }} address={{ addr }}
+{% endfor %}
+
+/routing/ospf/instance/add name=default-instance router-id={{ router_id }} disabled=no
+
+{% for area in ospf_areas %}
+/routing/ospf/area/add name={{ area.name }} area-id={{ area.id }} instance=default-instance
+{% endfor %}
+
+/routing ospf interface-template remove [find]
+{% for entry in ospf_templates %}
+/routing/ospf/interface-template/add area={{ entry.area }} disabled=no interfaces={{ entry.iface }} networks={{ entry.network }}{% if entry.passive %} passive{% endif %} type={{ entry.type }}
+{% endfor %}
+
+/system/ntp/client/set enabled=yes servers={{ ntp_server }}
+

@@ -1,0 +1,61 @@
+---
+r1:
+    username: admin
+    password: admin
+    platform: ceos
+    hostname: 172.20.20.7
+r2:
+    username: admin
+    password: admin
+    platform: ceos
+    hostname: 172.20.20.2
+h1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.12
+h2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.11
+h3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.9
+h4:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.8
+h5:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.4
+h6:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.10
+h7:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.6
+h8:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.13
+r3:
+    username: admin
+    password: NokiaSrl1!
+    platform: srl
+    hostname: 172.20.20.5
+r4:
+    username: admin
+    password: admin
+    platform: vr-ros
+    hostname: 172.20.20.3

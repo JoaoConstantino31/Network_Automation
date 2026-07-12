@@ -1,0 +1,153 @@
+{
+  "interface": [    {
+      "name": "ethernet-1/1",
+      "admin-state": "enable",
+      "subinterface": [
+        {
+          "index": 0,
+          "admin-state": "enable",
+          "ipv4": {
+            "admin-state": "enable",
+            "address": [
+              {
+                "ip-prefix": "172.16.13.3/24"
+              }
+            ]
+          }
+        }
+      ]
+    },        {
+      "name": "ethernet-1/2",
+      "admin-state": "enable",
+      "subinterface": [
+        {
+          "index": 0,
+          "admin-state": "enable",
+          "ipv4": {
+            "admin-state": "enable",
+            "address": [
+              {
+                "ip-prefix": "172.16.23.3/24"
+              }
+            ]
+          }
+        }
+      ]
+    },        {
+      "name": "ethernet-1/3",
+      "admin-state": "enable",
+      "subinterface": [
+        {
+          "index": 0,
+          "admin-state": "enable",
+          "ipv4": {
+            "admin-state": "enable",
+            "address": [
+              {
+                "ip-prefix": "192.168.3.254/24"
+              }
+            ]
+          }
+        }
+      ]
+    },        {
+      "name": "lo0",
+      "admin-state": "enable",
+      "subinterface": [
+        {
+          "index": 0,
+          "admin-state": "enable",
+          "ipv4": {
+            "admin-state": "enable",
+            "address": [
+              {
+                "ip-prefix": "172.16.0.3/32"
+              }
+            ]
+          }
+        }
+      ]
+    },        {
+      "name": "ethernet-1/4",
+      "admin-state": "enable",
+      "subinterface": [
+        {
+          "index": 0,
+          "admin-state": "enable",
+          "ipv4": {
+            "admin-state": "enable",
+            "address": [
+              {
+                "ip-prefix": "192.168.13.3/24"
+              }
+            ]
+          }
+        }
+      ]
+    }      ],
+  "network-instance": [
+    {
+      "name": "default",
+      "interface": [
+                {
+          "name": "ethernet-1/1.0"
+        },                {
+          "name": "ethernet-1/2.0"
+        },                {
+          "name": "ethernet-1/3.0"
+        },                {
+          "name": "lo0.0"
+        },                {
+          "name": "ethernet-1/4.0"
+        }              ],
+      "protocols": {
+        "ospf": {
+          "instance": [
+            {
+              "name": "default",
+              "admin-state": "enable",
+              "version": "ospf-v2",
+              "router-id": "172.16.0.3",
+              "area": [
+                                {
+                  "area-id": "0.0.0.0",
+                  "interface": [
+                                        {
+                      "interface-name": "ethernet-1/1.0",
+                      "interface-type": "point-to-point"
+                    },                                        {
+                      "interface-name": "ethernet-1/2.0",
+                      "interface-type": "point-to-point"
+                    },                                        {
+                      "interface-name": "lo0.0",
+                      "interface-type": "point-to-point"
+                    }                                      ]
+                },                                {
+                  "area-id": "0.0.0.3",
+                  "interface": [
+                                        {
+                      "interface-name": "ethernet-1/3.0",
+                      "interface-type": "point-to-point"
+                    },                                        {
+                      "interface-name": "ethernet-1/4.0",
+                      "interface-type": "point-to-point"
+                    }                                      ]
+                }                              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "system": {
+    "ntp": {
+      "admin-state": "enable",
+      "network-instance": "default",
+      "server": [
+        {
+          "address": "51.77.89.236"
+        }
+      ]
+    }
+  }
+}

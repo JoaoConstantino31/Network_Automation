@@ -1,0 +1,258 @@
+---
+- name: Maintenance Check Device-Specific
+  hosts: routers
+  gather_facts: no
+
+  vars:
+    ping_targets:
+        - 172.16.0.1
+        - 172.16.0.2
+        - 172.16.0.3
+        - 172.16.0.4
+        - 172.16.13.1
+        - 172.16.13.3
+        - 172.16.23.2
+        - 172.16.23.3
+        - 172.16.24.2
+        - 172.16.24.4
+        - 172.16.12.1
+        - 172.16.12.2  
+        - 172.16.14.1
+        - 172.16.14.4
+
+  tasks:
+
+  - name: Arista Maintenance
+    when: "'ceos' in group_names"
+    block:
+      - name: Show interfaces status on Arista devices
+        ansible.netcommon.cli_command:
+          command: show interfaces status
+        connection: network_cli
+        register: arista_interfaces_status
+
+      - name: Display interfaces status output
+        debug:
+          var: arista_interfaces_status.stdout_lines
+
+      - name: Show interfaces IP addresses on Arista devices
+        ansible.netcommon.cli_command:
+          command: show ip interface brief
+        connection: network_cli
+        register: arista_interfaces_ip
+
+      - name: Display interfaces IP addresses output
+        debug:
+          var: arista_interfaces_ip.stdout_lines
+
+      - name: Show OSPF neighbors on Arista devices
+        ansible.netcommon.cli_command:
+          command: show ip ospf neighbor
+        connection: network_cli
+        register: arista_ospf_neighbors
+
+      - name: Display OSPF neighbors
+        debug:
+          var: arista_ospf_neighbors.stdout_lines
+
+      - name: Show OSPF database summary on Arista devices
+        ansible.netcommon.cli_command:
+          command: show ip ospf database summary
+        connection: network_cli
+        register: arista_ospf_db_summary
+
+      - name: Display OSPF database summary
+        debug:
+          var: arista_ospf_db_summary.stdout_lines
+
+      - name: Show routing table on Arista devices
+        ansible.netcommon.cli_command:
+          command: show ip route
+        connection: network_cli
+        register: arista_routing_table
+
+      - name: Display routing table
+        debug:
+          var: arista_routing_table.stdout_lines
+
+      - name: Show OSPF interface on Arista devices
+        ansible.netcommon.cli_command:
+          command: show ip ospf interface
+        connection: network_cli
+        register: arista_ospf_interfaces
+
+      - name: Display OSPF interfaces
+        debug:
+          var: arista_ospf_interfaces.stdout_lines
+
+      - name: Ping directly connected peers
+        ansible.netcommon.cli_command:
+          command: ping {{ item }}
+        connection: network_cli
+        register: ping_results
+        loop: "{{ ping_targets }}"
+        ignore_errors: yes
+
+      - name: Display ping results
+        debug:
+          var: ping_results.results
+  
+  - name: MikroTik Maintenance
+    when: "'vr-ros' in group_names"
+    block:
+      - name: Show interfaces status on MikroTik devices
+        community.routeros.command:
+          commands:
+            - interface print
+        register: interface_status
+
+      - name: Display interfaces status output
+        debug:
+          var: interface_status.stdout_lines
+
+      - name: Show interfaces IP addresses on MikroTik devices
+        community.routeros.command:
+          commands:
+            - ip address print
+        register: interface_ips
+
+      - name: Display interfaces IP addresses output
+        debug:
+          var: interface_ips.stdout_lines
+
+      - name: Show OSPF neighbors on MikroTik devices
+        community.routeros.command:
+          commands:
+            - routing ospf neighbor print
+        register: ospf_neighbors
+
+      - name: Display OSPF neighbors
+        debug:
+          var: ospf_neighbors.stdout_lines
+
+      - name: Show routing table on MikroTik devices
+        community.routeros.command:
+          commands:
+            - ip route print terse
+        register: routing_table
+
+      - name: Display routing table
+        debug:
+          var: routing_table.stdout_lines
+
+      - name: Show OSPF interfaces on MikroTik devices
+        community.routeros.command:
+          commands:
+            - routing ospf interface-template print
+        register: ospf_interfaces
+
+      - name: Display OSPF interfaces
+        debug:
+          var: ospf_interfaces.stdout_lines
+
+      - name: Ping directly connected peers
+        community.routeros.command:
+          commands:
+            - "/ping count=3 interval=2 {{ item }}"
+        loop: "{{ ping_targets }}"
+        register: ping_results
+        ignore_errors: yes
+
+      - name: Display ping results
+        debug:
+          var: ping_results.results
+
+  - name: Nokia_Srl Maintenance 
+    when:  "'srl' in group_names"
+    block: 
+    - name: Show configured interfaces 
+      command: >
+        docker exec -i {{ inventory_hostname }} sr_cli "show interface *"
+      register: srl_interfaces
+
+    - name: Display configured interfaces
+      debug:
+        var: srl_interfaces.stdout_lines
+
+    - name: Show routing table
+      command: >
+        docker exec -i {{ inventory_hostname }} sr_cli "show network-instance default route-table"
+      register: srl_routes
+
+    - name: Display routing table
+      debug:
+        var: srl_routes.stdout_lines
+
+    - name: Show OSPF neighbors
+      command: >
+        docker exec -i {{ inventory_hostname }} sr_cli "show network-instance default protocols ospf neighbor"
+      register: srl_ospf_neighbors
+
+    - name: Display OSPF neighbors
+      debug:
+        var: srl_ospf_neighbors.stdout_lines
+
+    - name: Show OSPF interfaces
+      command: >
+        docker exec -i {{ inventory_hostname }} sr_cli "show network-instance default protocols ospf interface"
+      register: srl_ospf_interfaces
+
+    - name: Display OSPF interfaces
+      debug:
+        var: srl_ospf_interfaces.stdout_lines
+
+    - name: Ping targets via SR Linux
+      command: >
+        docker exec -i {{ inventory_hostname }} sr_cli "ping {{ item }} -c 3 network-instance default"
+      loop: "{{ ping_targets }}"
+      register: ping_results
+      ignore_errors: yes
+
+    - name: Display ping results
+      debug:
+        var: ping_results.results
+   
+   # Comandos via gnmi menos perceptíveis
+   # - name: Show only configured interfaces 
+   #   command: >
+   #       gnmic -a {{ inventory_hostname }}:57400 -u admin -p admin --skip-verify
+   #       get
+   #       --path /interface[name={{ item }}]/subinterface[index=0]/ipv4/address
+   #       --encoding json_ietf
+   #   loop: "{{ interfaces.keys() | list }}"
+   #   register: configured_interfaces
+
+   # - name: Display configured interfaces
+   #   debug:
+   #     var: configured_interfaces.results
+
+   # - name: Show route table via gNMI
+    #  command: >
+    #    gnmic -a {{ inventory_hostname }}:57400 -u admin -p admin --skip-verify
+    #    get --path /network-instance[name=default]/route-table/ipv4-unicast --encoding json_ietf
+    #  register: route_table
+
+   # - name: Display route table
+    #  debug:
+     #   var: route_table.stdout_lines
+
+    #- name: Show interfaces from network-instance default
+    #  command: >
+     #   gnmic -a {{ inventory_hostname }}:57400 -u admin -p admin --skip-verify
+      #  get --path /network-instance[name=default]/interface --encoding json_ietf
+     # register: ni_interfaces
+
+    #- name: Display NI interfaces
+     # debug:
+      #  var: ni_interfaces.stdout_lines
+
+    #- name: Show OSPF area backbone0 via gNMI
+     # command: >
+      #  gnmic -a {{ inventory_hostname }}:57400 -u admin -p admin --skip-verify
+      #  get --path /network-instance[name=default]/protocols/ospf/instance[name=default]/area[area-id=0.0.0.0] --encoding json_ietf
+     # register: ospf
+
+    #- name: Display OSPF 
+    #  debug:
+     #   var: ospf.stdout_lines
+   

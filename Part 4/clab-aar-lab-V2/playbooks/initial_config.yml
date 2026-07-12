@@ -1,0 +1,59 @@
+- name: Initial Device Configuration (Interfaces, OSPF, NTP, DHCP)
+  hosts: routers
+  gather_facts: no
+
+  tasks:
+
+  - name: Configurar dispositivos Arista
+    when: "'ceos' in group_names"
+    block:
+      - name: Gerar template de configuração Arista
+        template:
+          src: ../templates/arista_config.j2
+          dest: "{{ playbook_dir }}/../configs/{{ inventory_hostname }}.cfg"
+        connection: local
+
+      - name: Carregar configuração para o running-config
+        ansible.netcommon.cli_config:
+          config: "{{ lookup('file', playbook_dir + '/../configs/' + inventory_hostname + '.cfg') }}"
+        connection: network_cli
+        
+
+  - name: Configurar dispositivos SR Linux
+    when: "'srl' in group_names"
+    block:
+      - name: Gerar configuração JSON para SRL
+        template:
+          src: ../templates/srl_config.j2
+          dest: "{{ playbook_dir }}/../configs/{{ inventory_hostname }}.json"
+        connection: local
+
+      - name: Enviar configuração via gNMIC
+        command:
+          cmd: >
+              gnmic set -a {{ inventory_hostname }}:57400
+              -u admin
+              -p admin
+              -e json_ietf
+              --skip-verify
+              --update-path /
+              --update-file {{ playbook_dir }}/../configs/{{ inventory_hostname }}.json
+
+  - name: Configurar dispositivos MikroTik
+    when: "'vr-ros' in group_names"
+    block:
+      - name: Gerar template MikroTik
+        template:
+          src: ../templates/mikrotik_config.j2
+          dest: "{{ playbook_dir }}/../configs/{{ inventory_hostname }}.rsc"
+        connection: local
+
+      - name: Carregar comandos MikroTik a partir do ficheiro .rsc 
+        set_fact:
+          mikrotik_commands: >-
+            {{ lookup('file', playbook_dir + '/../configs/' + inventory_hostname + '.rsc')
+              .splitlines() | reject('match', '^\s*$') | list }}
+
+      - name: Aplicar configuração MikroTik via comandos
+        community.routeros.command:
+          commands: "{{ mikrotik_commands }}"

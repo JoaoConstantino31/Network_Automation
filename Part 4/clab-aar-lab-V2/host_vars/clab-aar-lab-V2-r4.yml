@@ -1,0 +1,43 @@
+hostname: clab-aar-lab-r4
+loopback_ip: 172.16.0.4
+router_id: 172.16.0.4
+
+interfaces:
+  lo: 172.16.0.4/32
+  ether4: 172.16.14.4/24
+  ether3: 172.16.24.4/24
+  ether2: 192.168.4.254/24
+  ether5: 192.168.14.4/24
+
+ospf_areas:
+  - name: backbone
+    id: 0.0.0.0
+  - name: area4
+    id: 0.0.0.4
+
+ospf_templates:
+  - iface: ether4
+    area: backbone
+    network: 172.16.14.0/24
+    type: ptp
+    passive: false
+  - iface: ether3
+    area: backbone
+    network: 172.16.24.0/24
+    type: ptp
+    passive: false
+  - iface: ether2
+    area: area4
+    network: 192.168.4.0/24
+    type: ptp
+    passive: false
+  - iface: lo
+    area: backbone
+    network: 172.16.0.4/32
+    type: ptp
+    passive: true
+  - iface: ether5
+    area: area4
+    network: 192.168.14.0/24
+    type: ptp
+    passive: false

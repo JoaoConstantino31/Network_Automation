@@ -1,0 +1,7 @@
+interface,neighbour_hostname,neighbour_interface
+Columns: INTERFACE, ADDRESS, MAC-ADDRESS, IDENTITY, VERSION, BOARD
+#  INTERFACE  ADDRESS                   MAC-ADDRESS        IDENTITY  VERSION                              BOARD
+0  ether3     fe80::e00:95ff:feee:d03   0C:00:95:EE:0D:03  r4        7.18.2 (stable) 2025-03-11 11:59:04  CHR  
+1  ether3     172.20.20.9               AA:C1:AB:EE:A6:16  r2                                                  
+2  ether4     fe80::e00:faff:fec6:8c02  0C:00:FA:C6:8C:02  r4        7.18.2 (stable) 2025-03-11 11:59:04  CHR  
+3  ether4     172.20.20.3               AA:C1:AB:90:0E:C1  r1

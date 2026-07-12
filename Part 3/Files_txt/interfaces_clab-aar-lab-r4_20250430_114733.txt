@@ -1,0 +1,11 @@
+interface,status,ip,mask
+Flags: D - dynamic; X - disabled; I - inactive, R - running; S - slave; P - passthrough 
+ 0   R   name="ether1" default-name="ether1" type="ether" mtu=1500 actual-mtu=1500 mac-address=0C:00:3B:25:C3:00 last-link-up-time=2025-04-30 08:56:57 link-downs=0 
+
+ 1   R   name="ether2" default-name="ether2" type="ether" mtu=1500 actual-mtu=1500 mac-address=0C:00:62:B2:7F:01 last-link-up-time=2025-04-30 08:56:57 link-downs=0 
+
+ 2   R   name="ether3" default-name="ether3" type="ether" mtu=1500 actual-mtu=1500 mac-address=0C:00:FA:C6:8C:02 last-link-up-time=2025-04-30 08:56:57 link-downs=0 
+
+ 3   R   name="ether4" default-name="ether4" type="ether" mtu=1500 actual-mtu=1500 mac-address=0C:00:95:EE:0D:03 last-link-up-time=2025-04-30 08:56:57 link-downs=0 
+
+ 4   R   name="lo" type="loopback" mtu=65536 actual-mtu=65536 mac-address=00:00:00:00:00:00 last-link-up-time=2025-04-30 08:56:47 link-downs=0

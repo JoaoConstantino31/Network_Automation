@@ -1,0 +1,142 @@
+{
+    "serial": {
+        "port": "COM10",
+        "baud_rate": 9600,
+        "timeout": 8
+    },
+    "network": {
+        "internal_ip": "192.168.108.254",
+        "lab_network_ip": "192.168.3.108",
+        "loopback_ip": "108.108.108.108",
+        "subnet_mask": "255.255.255.0",
+        "ospf_area": "108"
+    },
+    "telnet": {
+        "host": "192.168.108.254",  
+        "telnet_port": 23,
+        "username": "admin",    
+        "password": "admin",
+        "enable password": "admin",
+        "commands": [  
+            "telnet 192.168.108.254",
+            "admin",
+            "admin",
+            "conf t",         
+            "interface Loopback0",
+            "ip address 108.108.108.108 255.255.255.255",
+            "exit",
+            "router ospf 1",
+            "router-id 108.108.108.108",
+            "network 192.168.108.254 0.0.0.255 area 108",
+            "network 192.168.3.108 0.0.0.255 area 0",
+            "network 108.108.108.108 0.0.0.0 area 108",
+            "end",
+            "write memory"
+        ]
+    },
+    "commands_cisco_1800": [     
+        "enable",
+        "conf t",
+        "interface FastEthernet0/0",
+        "ip address {internal_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "interface FastEthernet0/1",
+        "ip address {lab_network_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "end",
+        "write memory"
+    ],
+    "commands_cisco_4200": [   
+        "conf t",
+        "interface GigabitEthernet0/0",
+        "ip address {internal_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "interface GigabitEthernet0/1",
+        "ip address {lab_network_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "end",
+        "write memory"
+    ],
+    "commands_cisco_2900": [
+        "conf t",
+        "interface FastEthernet0/0",
+        "ip address {internal_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "interface Serial0/0/0",
+        "ip address {lab_network_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "end",
+        "write memory"
+    ],
+    "commands_cisco_3600": [
+        "conf t",
+        "interface Ethernet0/0",
+        "ip address {internal_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "interface Serial1/0",
+        "ip address {lab_network_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "end",
+        "write memory"
+    ],
+    "commands_cisco_7200": [
+        "conf t",
+        "interface GigabitEthernet1/0",
+        "ip address {internal_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "interface Serial2/0",
+        "ip address {lab_network_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "end",
+        "write memory"
+    ],
+    "commands_cisco_isr_4000": [
+        "conf t",
+        "interface TenGigabitEthernet0/0/0",
+        "ip address {internal_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "interface GigabitEthernet0/0/0",
+        "ip address {lab_network_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "end",
+        "write memory"
+    ],
+    "commands_cisco_catalyst_9000": [
+        "conf t",
+        "interface TwentyFiveGigE1/0/1",
+        "ip address {internal_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "interface FortyGigabitEthernet1/0/1",
+        "ip address {lab_network_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "end",
+        "write memory"
+    ],
+    "commands": [     
+        "conf t",
+        "interface FastEthernet0/0",
+        "ip address {internal_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "interface FastEthernet0/1",
+        "ip address {lab_network_ip} {subnet_mask}",
+        "no shutdown",
+        "exit",
+        "end",
+        "write memory"
+    ]
+}

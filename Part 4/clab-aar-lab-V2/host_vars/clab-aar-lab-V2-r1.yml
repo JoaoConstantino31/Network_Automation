@@ -1,0 +1,18 @@
+hostname: clab-aar-lab-r1
+loopback_ip: 172.16.0.1
+loopback_mask: 255.255.255.255
+
+router_params:
+  ether1_ip: 172.16.12.1
+  ether1_mask: 255.255.255.0
+  ether2_ip: 192.168.1.254
+  ether2_mask: 255.255.255.0
+  ether3_ip: 172.16.13.1
+  ether3_mask: 255.255.255.0
+  ether4_ip: 172.16.14.1
+  ether4_mask: 255.255.255.0
+  ether5_ip: 192.168.11.1
+  ether5_mask: 255.255.255.0
+
+ospf_area_1: 0
+ospf_area_2: 1

@@ -1,0 +1,23 @@
+!
+hostname {{ hostname }}
+!
+ip routing
+{% for i in range(1, 5) %}
+interface Ethernet{{ i }}
+   no shutdown
+   no switchport
+   ip address {{ router_params["ether" ~ i ~ "_ip"] }} {{ router_params["ether" ~ i ~ "_mask"] }}
+   ip ospf network point-to-point
+{% endfor %}
+!
+interface Loopback0
+   ip address {{ loopback_ip }} {{ loopback_mask }}
+   no shutdown
+!
+router ospf 1
+   router-id {{ loopback_ip }}
+   {% for i in range(1, 5) %}
+   network {{ router_params["ether" ~ i ~ "_ip"] }} 0.0.0.255 area {{ ospf_area_2 if "ether" ~ i == "ether2" else ospf_area_1 }}
+   {% endfor %}
+   network {{ loopback_ip }} 0.0.0.0 area 0
+   passive-interface Loopback0

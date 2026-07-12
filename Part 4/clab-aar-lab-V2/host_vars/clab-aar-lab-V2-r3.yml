@@ -1,0 +1,36 @@
+hostname: srlinux-r3
+loopback_ip: 172.16.0.3
+
+interfaces:
+  ethernet-1/1: 172.16.13.3/24
+  ethernet-1/2: 172.16.23.3/24
+  ethernet-1/3: 192.168.3.254/24
+  lo0: 172.16.0.3/32
+  ethernet-1/4: 192.168.13.3/24
+
+ospf_areas:
+  - area_id: "0.0.0.0"
+    interfaces:
+      - name: "ethernet-1/1"
+        subinterface: 0
+        interface_type: "point-to-point"
+        ip: "172.16.13.3/24"
+      - name: "ethernet-1/2"
+        subinterface: 0
+        interface_type: "point-to-point"
+        ip: "172.16.23.3/24"
+      - name: "lo0"
+        subinterface: 0
+        interface_type: "point-to-point"
+        ip: "172.16.0.3/32"
+
+  - area_id: "0.0.0.3"
+    interfaces:
+      - name: "ethernet-1/3"
+        subinterface: 0
+        interface_type: "point-to-point"
+        ip: "192.168.3.254/24"
+      - name: "ethernet-1/4"
+        subinterface: 0
+        interface_type: "point-to-point"
+        ip: "192.168.13.3/24"

@@ -1,0 +1,27 @@
+!
+hostname {{ hostname }}
+!
+ntp server {{ ntp_server }}
+!
+ip routing
+{% for iface, ip in router_params.items() if "_ip" in iface %}
+interface {{ iface.replace('_ip', '').capitalize() }}
+   no shutdown
+   no switchport
+   ip address {{ ip }} {{ router_params[iface.replace('_ip', '_mask')] }}
+   ip ospf network point-to-point
+{% endfor %}
+!
+interface Loopback0
+   ip address {{ loopback_ip }} {{ loopback_mask }}
+   no shutdown
+!
+router ospf 1
+   router-id {{ loopback_ip }}
+{% for iface, ip in router_params.items() if "_ip" in iface %}
+{% set iface_name = iface.replace('_ip', '') %}
+{% set area = ospf_area_2 if iface_name in ['ether2', 'ether5'] else ospf_area_1 %}
+   network {{ ip }} 0.0.0.255 area {{ area }}
+{% endfor %}
+   network {{ loopback_ip }} 0.0.0.0 area 0
+   passive-interface Loopback0

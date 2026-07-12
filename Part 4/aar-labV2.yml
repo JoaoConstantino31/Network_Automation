@@ -1,0 +1,70 @@
+name: aar-lab-V2
+topology:
+  kinds:
+    srl:
+      image: ghcr.io/nokia/srlinux
+    linux:
+      image: wbitt/network-multitool:extra
+    ceos:
+      image: ceos
+    vr-ros:
+      image: vr-routeros
+
+  nodes:
+    r1:
+      kind: ceos
+    r2:
+      kind: ceos
+    r3:
+      kind: srl
+      startup-config: |
+        system aaa authentication admin-user password admin
+    r4:
+      kind: vr-ros
+    h1:
+      kind: linux
+      exec:
+        - udhcpc -b
+    h2:
+      kind: linux
+      exec:
+        - udhcpc -b
+    h3:
+      kind: linux
+      exec:
+        - udhcpc -b
+    h4:
+      kind: linux
+      exec:
+        - udhcpc -b
+    h5:
+      kind: linux
+      exec:
+        - udhcpc -b
+    h6:
+      kind: linux
+      exec:
+        - udhcpc -b
+    h7:
+      kind: linux
+      exec:
+        - udhcpc -b
+    h8:
+      kind: linux
+      exec:
+        - udhcpc -b
+
+  links:
+    - endpoints: ["r1:eth1", "r2:eth1"]
+    - endpoints: ["r1:eth3", "r3:e1-1"]
+    - endpoints: ["r1:eth4", "r4:eth3"]
+    - endpoints: ["r2:eth3", "r3:e1-2"]
+    - endpoints: ["r2:eth4", "r4:eth2"]
+    - endpoints: ["h1:eth1", "r1:eth2"]
+    - endpoints: ["h2:eth1", "r2:eth2"]
+    - endpoints: ["h3:eth1", "r3:e1-3"]
+    - endpoints: ["h4:eth1", "r4:eth1"]
+    - endpoints: ["h5:eth1", "r1:eth5"]
+    - endpoints: ["h6:eth1", "r2:eth5"]
+    - endpoints: ["h7:eth1", "r3:e1-4"]
+    - endpoints: ["h8:eth1", "r4:eth5"]

@@ -1,0 +1,74 @@
+{
+  "interface": [
+  {%- for name, ip in interfaces.items() %}
+    {
+      "name": "{{ name }}",
+      "admin-state": "enable",
+      "subinterface": [
+        {
+          "index": 0,
+          "admin-state": "enable",
+          "ipv4": {
+            "admin-state": "enable",
+            "address": [
+              {
+                "ip-prefix": "{{ ip }}"
+              }
+            ]
+          }
+        }
+      ]
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  "network-instance": [
+    {
+      "name": "default",
+      "interface": [
+        {% for name in interfaces.keys() %}
+        {
+          "name": "{{ name }}.0"
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ],
+      "protocols": {
+        "ospf": {
+          "instance": [
+            {
+              "name": "default",
+              "admin-state": "enable",
+              "version": "ospf-v2",
+              "router-id": "{{ loopback_ip.split('/')[0] }}",
+              "area": [
+                {% for area in ospf_areas %}
+                {
+                  "area-id": "{{ area.area_id }}",
+                  "interface": [
+                    {% for intf in area.interfaces %}
+                    {
+                      "interface-name": "{{ intf.name }}.{{ intf.subinterface }}",
+                      "interface-type": "{{ intf.interface_type }}"
+                    }{% if not loop.last %},{% endif %}
+                    {% endfor %}
+                  ]
+                }{% if not loop.last %},{% endif %}
+                {% endfor %}
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "system": {
+    "ntp": {
+      "admin-state": "enable",
+      "network-instance": "default",
+      "server": [
+        {
+          "address": "{{ ntp_server }}"
+        }
+      ]
+    }
+  }
+}

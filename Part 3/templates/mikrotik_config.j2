@@ -1,0 +1,35 @@
+#APENAS A CONFIG COLOCADA NO ROUTER 4 NESTE PARTE DO TRABALHO
+/ip/address
+add interface=lo address=172.16.0.4/32
+add interface=ether4 address=172.16.14.4/24
+add interface=ether3 address=172.16.24.4/24
+add interface=ether2 address=192.168.4.254/24
+
+# 2. Criar instância OSPF com router-id
+/routing/ospf/instance
+add name=default-instance router-id=172.16.0.4 disabled=no
+
+# 3. Definir as áreas OSPF
+/routing/ospf/area
+add name=backbone area-id=0.0.0.0 instance=default-instance
+add name=area4 area-id=0.0.0.4 instance=default-instance
+
+# 4. Associar interfaces (redes) às áreas OSPF
+/routing/ospf/interface-template
+add area=backbone disabled=no interfaces=ether4 networks=172.16.14.0/24 type=ptp
+add area=backbone disabled=no interfaces=ether3 networks=172.16.24.0/24 type=ptp
+add area=area4 disabled=no interfaces=ether2 networks=192.168.4.0/24 type=ptp
+add area=backbone disabled=no interfaces=lo networks=172.16.0.4/32 passive type=ptp
+
+#Comandos para verificar se está tudo configurado corretamente
+/ip/address/print
+/ip/route/print
+/routing/ospf/area/print
+/routing/ospf/instance/print
+/routing/ospf/interface-template/print
+/routing/ospf/neighbor/print
+
+#Limpar configuração OSPF antiga (para evitar duplicação ou entradas inválidas)
+/routing ospf interface-template remove [find]
+/routing ospf area remove [find]
+/routing ospf instance remove [find]
